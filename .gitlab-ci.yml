@@ -7,7 +7,7 @@ criar_images:
   tags:
     - gitlab-cicd-aws-runner
   script:
-    - docker build -t victornbjj/aws-projeto:1.0 app/.
+    - docker build -t victornbjj/aws-projeto:1.0 app/tivo-1.0.0
     - docker push victornbjj/aws-projeto:1.0
 
 exectar_imagens:

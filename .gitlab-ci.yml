@@ -1,0 +1,20 @@
+stages:
+  - build
+  - deploy
+
+criar_images:
+  stage: build
+  tags:
+    - gitlab-cicd-aws-runner
+  script:
+    - docker build -t victornbjj/aws-projeto:1.0 app/.
+    - docker push victornbjj/aws-projeto:1.0
+
+exectar_imagens:
+  stage: deploy
+  needs:
+    - criar_images
+  tags:
+    - gitlab-cicd-aws-runner
+  script:
+    - docker run -dti --name aws-runner -p 80:80 victornbjj/aws-projeto:1.0
